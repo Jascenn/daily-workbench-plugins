@@ -1,0 +1,31 @@
+name: Collector checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  collectors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v7
+        with:
+          repository: Jascenn/daily-workbench
+          ref: 85edcac9d170fc4750790f0ea3b881bf8372a062
+          path: host
+          persist-credentials: false
+      - name: Validate collectors and publication precision
+        run: |
+          python -m compileall -q x xhs
+          PYTHONPATH=host python - <<'PY'
+          import json
+          from pathlib import Path
+          from xhs.collector import publication_fields
+          for key in ("x", "xhs"):
+              assert json.loads(Path(key, "plugin.json").read_text())["id"] == key
+          assert publication_fields({"time": 1796122843000}) == "2026-12-01T19:00:43+08:00"
+          assert publication_fields({"publishDate": "2026-12-01"}) == "2026-12-01"
+          assert publication_fields({"id": "6b0d9e040000000000000000"}) is None
+          PY
