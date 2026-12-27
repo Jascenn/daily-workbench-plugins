@@ -1,0 +1,11 @@
+{
+  "id": "workflows",
+  "format": "daily-workbench.workflows/1",
+  "version": "1.0.0",
+  "views": ["graph", "logs", "timeline", "tools"],
+  "sources": [
+    "personal", "codex", "openclaw", "workbuddy", "alma", "n8n",
+    "launchd", "hermes", "workbench", "claude", "skills", "mcp"
+  ],
+  "layout": "details"
+}

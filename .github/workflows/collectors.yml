@@ -1,3 +1,7 @@
+# [INPUT]: 仓库安装包、目录说明、预览图和固定版本的工作台采集接口。
+# [OUTPUT]: 校验声明字段、选题库页面摘要、目录入口和采集结果。
+# [POS]: 推送与拉取请求的只读检查，不执行选题库页面。
+# [PROTOCOL]: Update this header on change, then check AGENTS.md
 name: Collector checks
 on: [push, pull_request]
 permissions:
@@ -10,10 +14,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Validate AI plugin manifests
+      - name: Validate plugin packages and directory links
         run: |
           python - <<'PY'
-          import json, re
+          import hashlib, json, re
           from pathlib import Path
           for name, fields in [
               ("writing", {"tasks"}),
@@ -31,6 +35,43 @@ jobs:
                              and not re.search(r"[<>]", t) for t in data["tasks"])
               assert data["id"] == key and data["format"] == f"daily-workbench.{name}/1"
               assert re.fullmatch(r"(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2}", data["version"])
+
+          # 工作流声明包只能引用工作台支持的视图和来源。
+          raw = Path("workflows.wbplugin.json").read_bytes()
+          assert 0 < len(raw) <= 65536
+          flow = json.loads(raw)
+          assert set(flow) == {"id", "format", "version", "views", "sources", "layout"}
+          assert flow["id"] == "workflows" and flow["format"] == "daily-workbench.workflows/1"
+          assert flow["layout"] in ("brief", "details")
+          assert re.fullmatch(r"(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2}", flow["version"])
+          for field, names in [
+              ("views", "graph logs timeline tools"),
+              ("sources", "personal codex openclaw workbuddy alma n8n launchd hermes workbench claude skills mcp"),
+          ]:
+              keys = flow[field]
+              assert isinstance(keys, list) and keys and len(keys) == len(set(keys))
+              assert set(keys) <= set(names.split())
+
+          # 选题库按工作台信任的版本与 HTML 摘要校验。
+          topic = json.loads(Path("topics.wbplugin.json").read_bytes())
+          assert set(topic) == {"id", "format", "version", "sha256", "html"}
+          assert topic["id"] == "lingyi/topics" and topic["format"] == "daily-workbench.topics/1"
+          assert topic["version"] == "1.2.0"
+          page = topic["html"].encode("utf-8")
+          assert 0 < len(page) <= 512 * 1024
+          assert topic["sha256"] == hashlib.sha256(page).hexdigest()
+          assert topic["sha256"] == "1b96a254ef1deb26c1c7fe8448c9e97e740a662e09f51113ea779ebe32bb0b5f"
+
+          index = Path("README.md").read_text()
+          for key in ("ai-collab", "ai-rework", "ai-writing", "topics", "workflows", "x", "xhs"):
+              folder = Path(key)
+              guide = (folder / "README.md").read_text()
+              filename = f"{key}/plugin.json" if key in ("x", "xhs") else f"{key}.wbplugin.json"
+              package = json.loads(Path(filename).read_bytes())
+              row, = [line for line in index.splitlines() if line.startswith("| [") and f"]({key}/)" in line]
+              assert f"]({filename})" in row and f"]({key}/preview.png)" in row
+              assert package["version"] in row and "v" + package["version"] in guide
+              assert "](preview.png)" in guide and (folder / "preview.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
           PY
       - uses: actions/checkout@v7
         with:
