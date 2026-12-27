@@ -7,10 +7,14 @@
 - ai-rework.wbplugin.json 声明本机会话来源、纠正词与只读示例。
 - 三个声明包由宿主校验和安装。禁止放入用户记录、路径、凭据和可执行代码。
 
+- ai-collab/ 展示协作开关，链接根目录的协作声明包。
+- ai-rework/ 展示只读示例，链接根目录的返工声明包。
+- ai-writing/ 展示创作中心九步流程，链接根目录的写作声明包。
 - x/ 提供指定 X 账号的公开推文和指标。
 - xhs/ 提供当前小红书账号的公开笔记和互动。
 - .github/workflows/collectors.yml 检查声明包的字段和版本。在公开工作台依赖下验证采集器与发布时间。
-- README.md 说明安装与配置。CHANGELOG.md 记录发布内容。
+- README.md 列出五个插件的目录、预览、安装文件和配置方法。
+- CHANGELOG.md 记录发布内容。LICENSE 指定 MIT 许可。
 - .gitignore 排除本机凭据、运行数据与缓存。
 
 [PROTOCOL]: Update this header on change, then check AGENTS.md
