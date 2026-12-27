@@ -1,0 +1,30 @@
+{
+  "id": "ai-collab",
+  "format": "daily-workbench.collab/1",
+  "version": "1.0.0",
+  "modules": [
+    "receipts",
+    "analysis",
+    "rework",
+    "weekly"
+  ],
+  "agents": {
+    "grok": "grok-bot",
+    "grokbot": "grok-bot",
+    "today-ai": "todayai",
+    "open-claw": "openclaw",
+    "claude-code": "claude",
+    "claudecode": "claude",
+    "agy": "antigravity"
+  },
+  "preview": {
+    "tasks": 3,
+    "handoffs": 2,
+    "rework": 3
+  },
+  "analysis": [
+    "stages",
+    "handoffs",
+    "trend"
+  ]
+}

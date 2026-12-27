@@ -10,6 +10,28 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Validate AI plugin manifests
+        run: |
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          for name, fields in [
+              ("writing", {"tasks"}),
+              ("collab", {"agents", "modules", "preview", "analysis"}),
+              ("rework", {"sources", "phrases", "example"}),
+          ]:
+              key = "ai-" + name
+              raw = Path(key + ".wbplugin.json").read_bytes()
+              assert 0 < len(raw) <= 65536
+              data = json.loads(raw)
+              assert set(data) == fields | {"id", "format", "version"}
+              if name == "writing":
+                  assert isinstance(data["tasks"], list) and len(data["tasks"]) == 9
+                  assert all(isinstance(t, str) and t.strip() and len(t) <= 600 and t.isprintable()
+                             and not re.search(r"[<>]", t) for t in data["tasks"])
+              assert data["id"] == key and data["format"] == f"daily-workbench.{name}/1"
+              assert re.fullmatch(r"(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2}", data["version"])
+          PY
       - uses: actions/checkout@v7
         with:
           repository: Jascenn/daily-workbench
