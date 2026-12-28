@@ -7,12 +7,12 @@
 | [AI 协作](ai-collab/) | 1.0.0 | 查看任务回执与协作分析 | [截图](ai-collab/preview.png) | [JSON](ai-collab.wbplugin.json) |
 | [AI 返工记录](ai-rework/) | 1.0.0 | 记录纠正事项，按周复查 | [截图](ai-rework/preview.png) | [JSON](ai-rework.wbplugin.json) |
 | [AI 写作](ai-writing/) | 1.0.0 | 在创作中心使用九步写作提示词 | [截图](ai-writing/preview.png) | [JSON](ai-writing.wbplugin.json) |
-| [选题库](topics/) | 1.2.0 | 从趋势、旧文、评论和关键词中筛选选题 | [截图](topics/preview.png) | [JSON](topics.wbplugin.json) |
+| [选题库](topics/) | 1.3.0 | 筛选本地选题，按需搜索 Reddit 和 YouTube | [截图](topics/preview.png) | [JSON](topics.wbplugin.json) |
 | [工作流总览](workflows/) | 1.0.0 | 查看任务关系、运行记录、时间轴和关联工具 | [截图](workflows/preview.png) | [JSON](workflows.wbplugin.json) |
 | [X](x/) | 1.0.1 | 只读采集指定账号的公开推文与互动 | [截图](x/preview.png) | [清单](x/plugin.json) · [脚本](x/collector.py) |
 | [小红书](xhs/) | 1.0.2 | 只读采集本人公开笔记、点赞和收藏 | [截图](xhs/preview.png) | [清单](xhs/plugin.json) · [脚本](xhs/collector.py) |
 
-三个 AI 插件和工作流总览支持检查更新或从文件安装。选题库需从文件安装，工作台须信任对应版本。X 和小红书的清单与采集脚本在各自的目录中。
+三个 AI 插件和工作流总览支持检查更新或从文件安装。选题库需要支持对应版本的工作台。X 和小红书的清单与采集脚本在各自的目录中。
 
 ## 安装 AI 插件
 
@@ -29,7 +29,7 @@
 
 ## 安装选题库
 
-下载 [topics.wbplugin.json](topics.wbplugin.json) 的原始文件，在「插件库 → 写作工具 → 选题库」中选择「从文件安装」。工作台校验版本和 HTML 摘要后，在沙箱中运行。[查看分组和备份说明](topics/)。
+先确认工作台支持 1.3.0。在插件库中安装或更新选题库，也可下载 [topics.wbplugin.json](topics.wbplugin.json) 的原始文件从本机安装。联网搜索默认关闭，使用时搜索词将发送至所选平台。工作台校验版本和 HTML 摘要后，在沙箱中运行。[查看分组和备份说明](topics/)。
 
 ## 安装工作流总览
 

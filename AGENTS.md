@@ -1,6 +1,6 @@
 # Daily Workbench 插件库
 
-工作台按固定提交读取声明包和采集包。选题库从文件安装。采集包由同目录的 plugin.json 和 collector.py 组成。宿主提供 scripts.sync.social.common。采集器向标准输出写入一份 social.posts.v1 JSON。
+工作台按固定提交读取声明包和采集包。选题库由支持对应版本的宿主安装或导入。采集包由同目录的 plugin.json 和 collector.py 组成。宿主提供 scripts.sync.social.common。采集器向标准输出写入一份 social.posts.v1 JSON。
 
 - ai-writing.wbplugin.json 为内置创作中心提供九步纯文本提示词。
 - ai-collab.wbplugin.json 声明协作视图、助手别名、预览条数与分析顺序。
@@ -12,7 +12,7 @@
 - ai-collab/ 展示协作开关，链接根目录的协作声明包。
 - ai-rework/ 展示只读示例，链接根目录的返工声明包。
 - ai-writing/ 展示创作中心九步流程，链接根目录的写作声明包。
-- topics/ 展示内置关键词示例，说明文件安装和选题备份。
+- topics/ 展示内置关键词示例，说明安装、备份和可选的联网搜索。
 - workflows/ 展示视图和来源设置，说明内置版与独立版的切换。
 - x/ 提供指定 X 账号的公开推文和指标。
 - xhs/ 提供当前小红书账号的公开笔记和互动。
